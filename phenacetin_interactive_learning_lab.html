@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phenacetin Synthesis — Interactive Learning Lab</title>
+<style>
+:root{--navy:#10243a;--blue:#176b87;--teal:#17a398;--paper:#f4f7fa;--ink:#1e293b;--muted:#64748b;--line:#dbe4ec;--gold:#f2b84b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(120deg,#10243a,#176b87);color:white;padding:38px 20px 30px}
+.hero{max-width:1050px;margin:auto}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.75rem;font-weight:700;color:#a9e5e0}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.12;margin:.35em 0}.subtitle{max-width:760px;color:#e0edf5}
+.warning{margin-top:22px;padding:14px 16px;border-left:4px solid var(--gold);background:#fff3d7;color:#543b0a;border-radius:8px}
+nav{position:sticky;top:0;z-index:5;background:white;border-bottom:1px solid var(--line);box-shadow:0 3px 12px #10243a0c}
+.navinner{max-width:1050px;margin:auto;display:flex;gap:8px;padding:10px 18px;overflow:auto}
+nav button{border:0;background:#edf3f7;color:var(--navy);padding:10px 16px;border-radius:999px;font-weight:700;white-space:nowrap;cursor:pointer}
+nav button.active{background:var(--blue);color:white}
+main{max-width:1050px;margin:26px auto;padding:0 18px 40px}.panel{display:none}.panel.active{display:block}
+h2{color:var(--navy);font-size:1.8rem;margin:.2em 0 .5em}h3{color:var(--blue);margin-bottom:.35em}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:20px;margin:16px 0;box-shadow:0 5px 20px #10243a08}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+.fact{background:#eef6f8;border-radius:12px;padding:15px}.fact strong{display:block;color:var(--blue);font-size:1.2rem}
+.muted{color:var(--muted)}.tag{display:inline-block;background:#e6f4f2;color:#12665f;padding:3px 9px;border-radius:20px;font-size:.8rem;font-weight:700}
+.question{padding:14px 0;border-top:1px solid var(--line)}.question:first-child{border:0}
+label{display:block;margin:7px 0;cursor:pointer}input[type=radio]{margin-right:8px}
+.action{border:0;border-radius:9px;background:var(--blue);color:white;padding:11px 17px;font-weight:700;cursor:pointer;margin-top:8px}
+.action:hover{filter:brightness(.92)}.feedback{font-weight:650;margin-top:10px;min-height:24px}.correct{color:#087b55}.incorrect{color:#a33b25}
+textarea{width:100%;min-height:90px;padding:12px;border:1px solid var(--line);border-radius:9px;font:inherit}
+.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;padding:10px 12px 10px 48px;position:relative;border-bottom:1px solid var(--line)}.steps li:before{content:counter(step);position:absolute;left:8px;top:9px;background:#dff2ef;color:#12665f;border-radius:50%;width:28px;height:28px;text-align:center;font-weight:800}
+.diagram{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;background:#f3f8fb;border-radius:12px;padding:22px;text-align:center;font-weight:700}
+.molecule{padding:12px 16px;background:white;border:1px solid #c8d8e4;border-radius:10px}.arrow{font-size:1.5rem;color:var(--teal)}
+footer{background:var(--navy);color:#e4edf5;padding:25px 18px}.foot{max-width:1050px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}.foot a{color:#a9e5e0;text-decoration:none}
+.small{font-size:.88rem}.disclaimer{font-size:.9rem;color:#5b6470}
+@media(max-width:600px){header{padding-top:28px}.card{padding:16px}.foot{display:block}}
+</style>
+</head>
+<body>
+<header><div class="hero">
+<div class="eyebrow">Interactive organic chemistry lesson</div>
+<h1>The Synthesis of Phenacetin<br>from Acetaminophen</h1>
+<p class="subtitle">Explore the chemistry behind Williamson ether synthesis, identify the functional-group change, and check your understanding through guided questions.</p>
+<div class="warning"><strong>Important safety and scope note:</strong> Phenacetin was withdrawn/banned for human use because of serious health concerns, including kidney damage and carcinogenicity. This is a conceptual learning module—not an experimental protocol. Do not attempt this synthesis or handle the chemicals based on this page. Any laboratory work must follow an instructor-approved institutional procedure and safety review.</div>
+</div></header>
+<nav><div class="navinner">
+<button class="active" data-tab="prelab">Pre-lab</button><button data-tab="lesson">Main lesson</button><button data-tab="exit">Exit ticket</button>
+</div></nav>
+<main>
+<section id="prelab" class="panel active">
+<h2>Pre-lab: Build the foundation</h2>
+<p class="muted">Use the questions from the handout to review the reaction concepts before class. The answers below are conceptual and intentionally do not provide operating instructions.</p>
+<div class="grid">
+<div class="fact"><strong>Starting material</strong>Acetaminophen (paracetamol)</div>
+<div class="fact"><strong>Target molecule</strong>Phenacetin — a historical acetaminophen analog</div>
+<div class="fact"><strong>Reaction family</strong>Williamson ether synthesis</div>
+</div>
+<div class="card"><h3>Key vocabulary</h3>
+<ul><li><b>Ether:</b> a functional group with an oxygen atom bonded to two carbon-containing groups (R–O–R′).</li>
+<li><b>Phenoxide:</b> the conjugate base formed when a phenol loses its O–H proton.</li>
+<li><b>Alkyl halide:</b> a carbon chain bearing a halogen substituent.</li>
+<li><b>Nucleophile:</b> an electron-rich species that forms a bond by donating an electron pair.</li>
+<li><b>SN2:</b> a concerted nucleophilic substitution mechanism.</li></ul></div>
+<div class="card"><h3>Check your understanding</h3>
+<div class="question"><b>1. Which functional group is changed in the transformation shown in the handout?</b>
+<label><input type="radio" name="p1" value="a">The amide group</label><label><input type="radio" name="p1" value="b">The phenolic O–H group, which becomes an ether</label><label><input type="radio" name="p1" value="c">The aromatic ring</label></div>
+<div class="question"><b>2. What is the role of potassium carbonate in the reaction scheme?</b>
+<label><input type="radio" name="p2" value="a">It acts as a base to help generate the phenoxide nucleophile</label><label><input type="radio" name="p2" value="b">It supplies the ethyl group</label><label><input type="radio" name="p2" value="c">It is the product</label></div>
+<div class="question"><b>3. Which mechanism is associated with a Williamson ether synthesis using a primary alkyl halide?</b>
+<label><input type="radio" name="p3" value="a">E1</label><label><input type="radio" name="p3" value="b">SN1</label><label><input type="radio" name="p3" value="c">SN2</label></div>
+<button class="action" onclick="gradePre()">Check answers</button><div id="preFeedback" class="feedback" aria-live="polite"></div>
+</div>
+<div class="card"><h3>Pre-lab thinking prompt</h3><p>In your own words, explain why the reaction is classified as an ether synthesis.</p><textarea placeholder="Write your explanation here..."></textarea></div>
+</section>
+<section id="lesson" class="panel">
+<h2>Main lesson: Follow the chemical idea</h2>
+<div class="card"><span class="tag">Conceptual reaction map</span>
+<h3>What changes?</h3><p>The handout depicts conversion of acetaminophen’s phenolic O–H group into an ethoxy substituent. The amide group and aromatic ring remain part of the product framework.</p>
+<div class="diagram"><div class="molecule">Acetaminophen<br><span class="muted small">Ar–OH</span></div><div class="arrow">→</div><div class="molecule">Phenacetin<br><span class="muted small">Ar–O–CH₂CH₃</span></div></div>
+<p class="disclaimer">This simplified map illustrates the structural change only; it is not a reaction procedure.</p></div>
+<div class="card"><h3>Williamson ether synthesis: mechanism overview</h3>
+<ol class="steps"><li><b>Generate a nucleophile.</b> A base promotes formation of an oxygen-centered phenoxide nucleophile from the phenolic starting material.</li><li><b>Nucleophilic substitution.</b> The oxygen nucleophile forms a bond to the carbon attached to the halogen in a primary alkyl halide, while the halide leaves in the same concerted step.</li><li><b>Form the ether.</b> The new carbon–oxygen bond gives the ether functional group.</li></ol>
+<p><b>Why methyl or primary alkyl halides?</b> The SN2 pathway requires the nucleophile to approach the carbon from the opposite side of the leaving group. Less steric crowding favors this pathway; more substituted centers hinder it and can favor competing elimination.</p></div>
+<div class="card"><h3>Interpreting the handout</h3>
+<ul><li><b>Page 1:</b> introduces acetaminophen and phenacetin, notes phenacetin’s historical use and safety concerns, and illustrates the Williamson ether concept.</li>
+<li><b>Page 2:</b> lists pre-lab questions and a laboratory procedure. For safety, this website does not reproduce the operational steps, quantities, heating conditions, or work-up directions.</li>
+<li><b>Page 3:</b> lists post-lab prompts, including mechanism drawing and improving yield. Use these as discussion questions with your instructor rather than as directions to perform the synthesis.</li></ul></div>
+<div class="card"><h3>Analysis challenge</h3><p>Explain why converting a phenolic O–H group into an O–ethyl group changes the functional-group classification from phenol to ether.</p><textarea placeholder="Your explanation..."></textarea></div>
+</section>
+<section id="exit" class="panel">
+<h2>Exit ticket</h2><p class="muted">Answer independently. Submit your responses to your instructor for review.</p>
+<div class="card">
+<div class="question"><b>1. State the name of the reaction family used to form the ether in the handout.</b><textarea id="e1" placeholder="Your answer..."></textarea></div>
+<div class="question"><b>2. What is the role of the oxygen-containing nucleophile in the bond-forming step?</b><textarea id="e2" placeholder="Your answer..."></textarea></div>
+<div class="question"><b>3. Why are methyl and primary alkyl halides commonly preferred for Williamson ether synthesis?</b><textarea id="e3" placeholder="Your answer..."></textarea></div>
+<div class="question"><b>4. Identify one health concern that led to phenacetin being withdrawn/banned for human use.</b><textarea id="e4" placeholder="Your answer..."></textarea></div>
+<button class="action" onclick="showExit()">Review completion</button><div id="exitFeedback" class="feedback" aria-live="polite"></div>
+</div>
+<div class="card"><h3>Reflection</h3><p>What is one concept you understand better now, and what is one question you still have?</p><textarea placeholder="One thing I learned... One question I still have..."></textarea></div>
+</section>
+</main>
+<footer><div class="foot"><div><strong>Instructor contact</strong><br>Dr Robert Craig, PhD<br>Email: 347 482-8999<br>Telegram: @DrRobD</div><div class="small">Chemistry learning resource<br>Conceptual instruction only · Follow your institution’s laboratory safety rules.</div></div></footer>
+<script>
+const tabs=[...document.querySelectorAll('nav button')];
+tabs.forEach(b=>b.addEventListener('click',()=>{tabs.forEach(x=>x.classList.remove('active'));b.classList.add('active');document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(b.dataset.tab).classList.add('active');window.scrollTo({top:0,behavior:'smooth'});}));
+function gradePre(){const key={p1:'b',p2:'a',p3:'c'};let score=0,answered=0;for(const [q,a] of Object.entries(key)){const v=document.querySelector('input[name="'+q+'"]:checked');if(v){answered++;if(v.value===a)score++;}}const el=document.getElementById('preFeedback');el.textContent=answered<3?`You answered ${answered} of 3 questions. Complete all questions, then check again.`:`You got ${score} of 3 correct.`;el.className='feedback '+(score===3?'correct':'incorrect');}
+function showExit(){const ids=['e1','e2','e3','e4'];const n=ids.filter(id=>document.getElementById(id).value.trim()).length;const el=document.getElementById('exitFeedback');el.textContent=`You completed ${n} of 4 written responses. Review your explanations for accuracy and submit them to your instructor.`;el.className='feedback '+(n===4?'correct':'');}
+</script>
+</body></html>
